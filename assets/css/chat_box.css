@@ -1,0 +1,177 @@
+/* =========================================================
+   CODIAL CHAT BOX
+   ========================================================= */
+
+#user-chat-box {
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 0;
+
+    width: 300px;
+
+    height: 300px;
+
+    background: white;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 16px 16px 0 0;
+
+    box-shadow:
+        0 10px 40px rgba(15, 23, 42, 0.18);
+
+    z-index: 2000;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   MESSAGE LIST
+   ========================================================= */
+
+#chat-message-list {
+    flex: 1;
+
+    list-style: none;
+
+    padding: 18px;
+
+    margin: 0;
+
+    overflow-y: auto;
+
+    background: #f8fafc;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+#chat-message-list li {
+    list-style: none;
+
+    max-width: 75%;
+
+    padding: 10px 13px;
+
+    border-radius: 13px;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+/* Other */
+
+#chat-message-list .other-message {
+    align-self: flex-start;
+
+    background: white;
+
+    border: 1px solid #e2e8f0;
+
+    border-bottom-left-radius: 3px;
+
+    color: #334155;
+}
+
+/* Self */
+
+#chat-message-list .self-message {
+    align-self: flex-end;
+
+    background: #4f46e5;
+
+    color: white;
+
+    border-bottom-right-radius: 3px;
+}
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+#chat-message-input-container {
+    padding: 12px;
+
+    border-top: 1px solid #e2e8f0;
+
+    background: white;
+
+    display: flex;
+
+    gap: 8px;
+}
+
+#chat-message-input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 11px 13px;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 22px;
+
+    background: #f8fafc;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: 0.25s ease;
+}
+
+#chat-message-input:focus {
+    background: white;
+
+    border-color: #4f46e5;
+
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+#send-message {
+    padding: 0 15px;
+
+    border-radius: 22px;
+
+    background: #4f46e5;
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+#send-message:hover {
+    background: #3730a3;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    #user-chat-box {
+        right: 10px;
+
+        width: calc(100% - 20px);
+
+        height: 400px;
+    }
+}

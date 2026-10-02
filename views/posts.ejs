@@ -1,0 +1,54 @@
+<li id="post-<%= post._id %>">
+    <p>
+        <% if(locals.user){ %>
+            <small>
+                <a class="delete-post-button" href="/posts/destroy/<%= post.id %>">X</a>
+            </small>
+        <% } %>
+        
+        <% if (post.content) { %>
+            <%= post.content %>
+        <% } %>
+
+        <% if (post.image) { %>
+            <img src="<%= post.image %>" alt="Post image" class="post-image">
+        <% } %>
+
+            <br>
+            <small>
+                <%= post.user.name %>
+            </small>
+            <br>
+            <small>
+                <% if(locals.user){ %>
+                    <a class="toggle-like-button" data-likes="<%=post.like.length%>" href="/likes/toggle/?id=<%=post._id%>&type=Post">
+                        <i class="<%= post.isLiked ? 'fa-solid' : 'fa-regular' %> fa-heart"></i>
+                        <span class="like-count"><%= post.like.length %></span>
+                    </a>
+
+                <% }else{ %>
+                    <%= post.like.length %> Likes
+                <% } %>
+            </small>
+    </p>
+
+    <div class="post-comments">
+        <% if(locals.user){ %>
+            <form action="comments/create" method="post">
+                <input type="text" name="content" placeholder="Comment Here..." required>
+                <input type="hidden" name="post" value="<%= post._id %>">
+                <button type="submit">Add Comment</button>
+            </form>
+            <% } %>
+    </div>
+
+    <div>
+        <ul>
+            <% for(comment of post.comment) { %>
+
+                <%- include('comments') -%>
+
+                    <% } %>
+        </ul>
+    </div>
+</li>

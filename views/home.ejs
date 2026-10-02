@@ -1,0 +1,112 @@
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/chat_box.css">
+
+<div id="home-container">
+    <section id="feed-container">
+        <h4>Posts</h4>
+        <% if(locals.user){ %>
+            <!-- <form action="/posts/create" id="new-post-form" method="post">
+                <textarea name="content" rows="3" cols="30" placeholder="Type here..." required></textarea>
+                <button type="submit">Post</button>
+            </form> -->
+
+            <!-- <form action="/posts/create" method="POST" enctype="multipart/form-data">
+                <textarea name="content" placeholder="What's on your mind?"></textarea>
+                <input type="file" name="image" accept="image/*">
+                <button type="submit">Post</button>
+            </form> -->
+
+
+            <form id="new-post-form" action="/posts/create" method="POST" enctype="multipart/form-data">
+                <textarea name="content" placeholder="What's on your mind?"></textarea>
+                <div id="image-preview-container">
+                    <img id="image-preview" alt="Image preview">
+                    <button type="button" id="remove-image">×</button>
+                </div>
+
+                <div class="post-form-actions">
+                    <label for="post-image" class="image-upload">
+                        <i class="fa-regular fa-image"></i>
+                        <span>Photo</span>
+                    </label>
+                    <input type="file" id="post-image" name="image" accept="image/*">
+                    <button type="submit"> Post</button>
+                </div>
+            </form>
+        <% } %>
+
+        <div id="post-list-container">
+            <ul>
+                <% for(post of posts){ %> 
+                    
+                    <%- include('posts') -%>
+
+                <% } %>
+            </ul>
+        </div>
+    </section>
+
+    <section id="friend-container">
+        <h4>Friends</h4>
+
+        <% for(user of users){ %> 
+            <div class="user-container">
+                <a href="/users/profile/<%= user.id %>"><%= user.name %></a>
+            </div>
+        <% } %>
+    </section>
+
+    <%- include('chat_box') -%>
+</div>
+
+<script src="/js/home_post.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.js"></script>
+<script src="/js/chat_engine.js"></script>
+
+<% if(locals.user){ %>
+    <script>
+        new chatEngine('user-chat-box' , '<%= u.email%>') ;    
+    </script>
+<% } %>
+
+<script src="/js/likes.js"></script>
+<script>
+    $('.toggle-like-button').each(function(){
+        new toggleLike(this) ;
+    });
+</script>
+
+<script>
+    const imageInput = document.getElementById('post-image');
+    const imagePreviewContainer = document.getElementById('image-preview-container');
+    const imagePreview = document.getElementById('image-preview');
+    const removeImage = document.getElementById('remove-image');
+
+    imageInput.addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) {
+            imagePreviewContainer.style.display = 'none';
+            imagePreview.removeAttribute('src');
+            return;
+        }
+
+        if (!file.type.startsWith('image/')) {
+            alert('Please select an image file.');
+            this.value = '';
+            imagePreviewContainer.style.display = 'none';
+            imagePreview.removeAttribute('src');
+            return;
+        }
+
+        const imageURL = URL.createObjectURL(file);
+        imagePreview.src = imageURL;
+        imagePreviewContainer.style.display = 'block';
+    });
+
+    removeImage.addEventListener('click', function () {
+        imageInput.value = '';
+        imagePreview.removeAttribute('src');
+        imagePreviewContainer.style.display = 'none';
+
+    });
+</script>

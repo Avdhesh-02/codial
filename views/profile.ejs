@@ -1,0 +1,124 @@
+<!-- <html>
+    <head>
+        <title>
+            <%= title %>
+        </title>
+    </head>
+    <body>
+        <h1>Profile</h1>
+        <img src="<%= user.avatar %>" alt="<%= user.name %>" width="100">
+
+        <% if(user.id == profile_user.id){ %>
+
+            <form action="/users/update/<%= user.id %>"  enctype="multipart/form-data" method="post">
+                <input type="text" name="name" placeholder="<%= user.name %>" required>
+                <input type="email" name="email" placeholder="<%= user.email %>" required>
+
+                <input type="file" name="avatar" placeholder="Profile Picture">
+                <button type="submit">Update Profile</button>
+            </form>
+        
+        <% }else { %>
+
+            <p>Name : <%= profile_user.name %></p>
+            <p>email : <%= profile_user.email %></p>
+
+        <% } %>
+    </body>
+</html> -->
+
+<div id="profile-page">
+
+    <div class="profile-card">
+
+        <div class="profile-cover">
+            <div class="profile-cover-pattern"></div>
+        </div>
+
+        <div class="profile-content">
+
+            <div class="profile-avatar-wrapper">
+                <img src="<%= user.avatar %>"
+                     alt="<%= user.name %>"
+                     class="profile-avatar">
+            </div>
+
+            <% if(user.id == profile_user.id){ %>
+
+                <div class="profile-heading">
+                    <h1>My Profile</h1>
+                    <p>Manage your Codial account</p>
+                </div>
+
+                <form action="/users/update/<%= user.id %>"
+                      enctype="multipart/form-data"
+                      method="post"
+                      class="profile-form">
+
+                    <div class="form-row">
+
+                        <div class="form-field">
+                            <label>Name</label>
+                            <input type="text"
+                                   name="name"
+                                   value="<%= user.name %>"
+                                   placeholder="Enter your name"
+                                   required>
+                        </div>
+
+                        <div class="form-field">
+                            <label>Email</label>
+                            <input type="email"
+                                   name="email"
+                                   value="<%= user.email %>"
+                                   placeholder="Enter your email"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-field">
+                        <label>Profile Picture</label>
+                        <input type="file"
+                               name="avatar">
+                    </div>
+
+                    <button type="submit" class="profile-update-btn">
+                        Update Profile
+                    </button>
+
+                </form>
+
+            <% } else { %>
+
+                <div class="profile-heading">
+                    <h1><%= profile_user.name %></h1>
+                    <p>@<%= profile_user.name %></p>
+                </div>
+
+                <div class="profile-details">
+
+                    <div class="profile-detail">
+                        <span class="detail-icon">👤</span>
+                        <div>
+                            <small>Name</small>
+                            <strong><%= profile_user.name %></strong>
+                        </div>
+                    </div>
+
+                    <div class="profile-detail">
+                        <span class="detail-icon">✉️</span>
+                        <div>
+                            <small>Email</small>
+                            <strong><%= profile_user.email %></strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            <% } %>
+
+        </div>
+    </div>
+
+</div>

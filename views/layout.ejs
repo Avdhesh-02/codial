@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title><%= title %></title>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.js"></script>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.js"></script>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+        <link rel="stylesheet" href="/css/layout.css">
+        <link rel="stylesheet" href="/css/header.css">
+        <link rel="stylesheet" href="/css/footer.css">
+        <link rel="stylesheet" href="/css/home.css">
+        <link rel="stylesheet" href="/css/profile.css">
+        <link rel="stylesheet" href="/css/chat_box.css">
+    </head>
+    <body>
+
+        <%- include('header') %>
+
+        <%- body %>
+
+        <%- include('footer') %>
+
+        <!-- <script>
+            console.log("Flash success:", "<%= flash.success[0] || '' %>");
+            console.log("Flash error:", "<%= flash.error[0] || '' %>");
+            console.log("Noty:", typeof Noty);
+            console.log("SUCCESS FLASH FOUND"); -->
+
+        <!-- //     if(flash.success && flash.success.length > 0) {
+        //         console.log("SUCCESS FLASH FOUND");
+
+        //     new Noty({
+        //         theme: 'relax',
+        //         text: '<%= flash.success[0] %>',
+        //         type: 'success',
+        //         layout: 'topCenter',
+        //         timeout: 2500
+        //     }).show();
+        // }
+
+        // if (flash.error && flash.error.length > 0) {
+        //     new Noty({
+        //         theme: 'relax',
+        //         text: '<%= flash.error[0] %>',
+        //         type: 'error',
+        //         layout: 'topCenter',
+        //         timeout: 2500
+        //     }).show();
+        // }
+    </script> -->
+
+    <% if (flash.success && flash.success.length > 0) { %>
+        <script>
+            try {
+                var notification = new Noty({
+                    theme: 'relax',
+                    text: '<%= flash.success[0] %>' ,
+                    type: 'success',
+                    layout: 'topCenter',
+                    timeout: 2500
+                });
+
+                notification.show();
+            }
+            catch(err) {
+                console.error("NOTY ERROR:", err);
+            }
+        </script>
+    <% } %>
+
+    <% if (flash.error && flash.error.length > 0) { %>
+        <script>
+            try {
+                var notification = new Noty({
+                    theme: 'relax',
+                    text: '<%= flash.error[0] %>' ,
+                    type: 'success',
+                    layout: 'topCenter',
+                    timeout: 2500
+                });
+
+                notification.show();
+            }
+            catch(err) {
+                console.error("NOTY ERROR:", err);
+            }
+        </script>
+    <% } %>
+
+    </body>
+</html>

@@ -1,0 +1,292 @@
+/* =========================================================
+   CODIAL - GLOBAL LAYOUT
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --primary-light: #eef2ff;
+
+    --secondary: #64748b;
+
+    --success: #16a34a;
+    --danger: #dc2626;
+
+    --dark: #0f172a;
+    --text: #1e293b;
+    --muted: #64748b;
+
+    --background: #f5f7fb;
+    --white: #ffffff;
+
+    --border: #e2e8f0;
+
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 25px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 15px 40px rgba(15, 23, 42, 0.12);
+
+    --radius: 12px;
+
+    --transition: 0.25s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+
+    min-height: 100vh;
+
+    line-height: 1.6;
+}
+
+/* Remove default styling */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+/* =========================================================
+   GENERAL CONTAINER
+   ========================================================= */
+
+main {
+    min-height: calc(100vh - 140px);
+}
+
+/* =========================================================
+   GLOBAL INPUTS
+   ========================================================= */
+
+input,
+textarea {
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+/* =========================================================
+   GLOBAL BUTTON
+   ========================================================= */
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.92;
+}
+
+/* =========================================================
+   AUTHENTICATION PAGES
+   ========================================================= */
+
+/* Sign In */
+
+form[action="/users/createSession"],
+form[action="/users/create"] {
+    width: 420px;
+    max-width: calc(100% - 30px);
+
+    margin: 60px auto 20px;
+
+    padding: 35px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    box-shadow: var(--shadow-md);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+body > h1 {
+    text-align: center;
+
+    margin-top: 50px;
+
+    font-size: 30px;
+
+    color: var(--dark);
+}
+
+/* Auth inputs */
+
+form[action="/users/createSession"] input,
+form[action="/users/create"] input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    background: #f8fafc;
+
+    font-size: 14px;
+
+    transition: var(--transition);
+}
+
+form[action="/users/createSession"] input:focus,
+form[action="/users/create"] input:focus {
+    background: white;
+}
+
+/* Auth button */
+
+form[action="/users/createSession"] button,
+form[action="/users/create"] button {
+    width: 100%;
+
+    padding: 13px;
+
+    margin-top: 5px;
+
+    border-radius: 9px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+form[action="/users/createSession"] button:hover,
+form[action="/users/create"] button:hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-1px);
+}
+
+/* Google login */
+
+body > p {
+    text-align: center;
+
+    margin: 15px auto;
+
+    font-size: 14px;
+}
+
+body > p a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 420px;
+    max-width: calc(100% - 30px);
+
+    padding: 11px 20px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    color: #334155;
+
+    font-weight: 600;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+}
+
+body > p a:hover {
+    background: #f8fafc;
+
+    box-shadow: var(--shadow-md);
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    form[action="/users/createSession"],
+    form[action="/users/create"] {
+        padding: 25px;
+
+        margin-top: 35px;
+    }
+
+    body > h1 {
+        font-size: 25px;
+
+        margin-top: 30px;
+    }
+
+    body > p a {
+        min-width: unset;
+
+        width: calc(100% - 30px);
+    }
+}
