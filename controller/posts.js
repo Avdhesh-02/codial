@@ -42,7 +42,7 @@ module.exports.create = async function(req, res) {
             image: req.file ? '/uploads/posts/' + req.file.filename : null
         });
 
-        await post.populate('user');
+        await post.populate('user', 'name avatar');
         await post.populate('like');
 
         if(req.xhr){
@@ -78,7 +78,7 @@ module.exports.destroy = async function(req, res){
 
         //DELETING LIKES
         await Like.deleteMany({likeable: post, onModel: 'Post'}) ;
-        await Like.deleteMany({_id: {$in : post.comment}}) ;
+        await Like.deleteMany({likeable: { $in: post.comment }, onModel: 'Comment'});
 
         if (post.image) {
 

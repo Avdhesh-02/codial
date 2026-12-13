@@ -30,6 +30,7 @@ chatServer.listen(8000) ;
 const mongostore = require('connect-mongo').default ;
 
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 const cookieParser = require('cookie-parser') ;
 app.use(cookieParser());
 

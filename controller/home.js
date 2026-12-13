@@ -10,13 +10,10 @@ module.exports.home = async function(req,res){
                     .populate('user')
                     .populate({
                         path: 'comment',
-                        populate: {
-                            path: 'user'
-                        },
-                        populate: {
-                            path: 'like'
-                        },
-
+                        populate: [
+                            { path: 'user', select: 'name avatar' },
+                            { path: 'like' }
+                        ]
                     })
                     .populate({
                         path: 'like',

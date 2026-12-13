@@ -4,24 +4,25 @@ const LocalStrategy = require('passport-local').Strategy ;
 const User = require('../models/user') ;
 
 passport.use(new LocalStrategy({
-        usernameField : 'email' ,
-        passReqToCallback : true
+        usernameField: 'email',
+        passReqToCallback: true
     },
-    function(req, email, password, done){
-        User.findOne({email : email})
-            .then((user) => {
-                if(!user || user.password != password){
-                    req.flash('error', 'Invalid username/password') ;
-                    return done(null, false) ;
-                }
+    async function (req, email, password, done) {
+        try {
+            const user = await User.findOne({ email: email });
 
-                return done(null, user) ;
-            })
-            .catch((err) => {
-                req.flash('error', 'Error in finding User') ;
-                return done(err) ;
-            }) ;
-    })) ;
+            if (!user || !(await user.comparePassword(password))) {
+                req.flash('error', 'Invalid username/password');
+                return done(null, false);
+            }
+
+            return done(null, user);
+        } catch (err) {
+            req.flash('error', 'Error in finding User');
+            return done(err);
+        }
+    }
+));
 
     passport.serializeUser(function(user,done){
         done(null, user.id) ;

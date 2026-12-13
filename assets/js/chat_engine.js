@@ -47,12 +47,12 @@ class chatEngine{
                 msgType = 'self-message' ;
             }
 
-            newMessage.append($('<span>',{
-                'html' : data.message
+            newMessage.append($('<span>', {
+                text: data.message
             }));
 
-            newMessage.append($('<sub>',{
-                'html' : data.user_email
+            newMessage.append($('<sub>', {
+                text: data.user_email
             }));
 
             newMessage.addClass(msgType);

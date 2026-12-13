@@ -1,23 +1,26 @@
 const Post = require('../../../models/posts') ;
+const Like = require('../../../models/likes');
 const Comment = require('../../../models/comments') ;
 
-module.exports.index = async function(req, res){
+module.exports.index = async function (req, res) {
+    try {
+        const posts = await Post.find({})
+            .sort('-createdAt')
+            .populate('user', 'name avatar')
+            .populate({
+                path: 'comment',
+                populate: { path: 'user', select: 'name avatar' }
+            });
 
-    let post = await Post.find({})
-    .sort('-createdAt')
-    .populate('user')
-    .populate({
-        path: 'comment',
-            populate: {
-            path: 'user'
-            }
-    }) ;
-
-    return res.status(200).json({
-        message : 'List of Posts' ,
-        posts : post
-    })
-}
+        return res.status(200).json({
+            message: 'List of Posts',
+            posts: posts
+        });
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({ message: 'Internal server Error' });
+    }
+};
 
 module.exports.destroy = async function(req, res){
 
@@ -26,6 +29,8 @@ module.exports.destroy = async function(req, res){
 
         if(post.user == req.user.id){
 
+            await Like.deleteMany({ likeable: post._id, onModel: 'Post' });
+            await Like.deleteMany({ likeable: { $in: post.comment }, onModel: 'Comment' });
             await post.deleteOne() ;
             await Comment.deleteMany({post: req.params.id });
 

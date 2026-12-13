@@ -1,4 +1,9 @@
 {
+    // Turn special characters into harmless text
+    let escapeHtml = function (value) {
+        return $('<div>').text(value ?? '').html();
+    };
+
     let createPost = function(){
         let newPostForm = $('#new-post-form');
         newPostForm.submit(function(e){
@@ -44,51 +49,6 @@
         });
     }
 
-    // let newpostDom = function(post){
-    //     return $(`<li id="post-${post._id }">
-    //                 <p>
-                        
-    //                         <small>
-    //                             <a class="delete-post-button" href="/posts/destroy/${ post._id }">X</a>
-    //                         </small>
-                        
-    //                     ${post.content}
-    //                         <br>
-    //                         <small>
-    //                             ${post.user.name}
-    //                         </small>
-
-    //                         <br>
-    //                         <small>
-    //                             <a class="toggle-like-button" data-likes="0" href="/likes/toggle/?id=${post._id}&type=Post">
-    //                                 <i class="fa-regular fa-heart"></i>
-    //                                 0 Likes
-    //                             </a>
-    //                         </small>
-    //                 </p>
-
-    //                 <div class="post-comments">
-                        
-    //                         <form action="comments/create" method="post">
-    //                             <input type="text" name="content" placeholder="Comment Here..." required>
-    //                             <input type="hidden" name="post" value="${ post._id }">
-    //                             <button type="submit">Add Comment</button>
-    //                         </form>
-                            
-    //                 </div>
-
-    //                 <div class="post-comments-list">
-    //                     <ul id="post-comment-${post._id}>
-    //                         <% for(comment of post.comment) { %>
-
-    //                             <%- include('comments') -%>
-
-    //                         <% } %>
-    //                     </ul>
-    //                 </div>
-    //             </li>`)
-    // }
-
 
     let newpostDom = function(post){
         return $(`<li id="post-${post._id}">
@@ -97,7 +57,7 @@
                 <small>
                     <a class="delete-post-button" href="/posts/destroy/${post._id}"> X </a>
                 </small>
-                ${post.content}
+                ${escapeHtml(post.content)}
             </p>
 
             ${
@@ -105,7 +65,7 @@
             }
             
             <br>
-                <small>${post.user.name} </small>
+                <small>${escapeHtml(post.user.name)} </small>
             <br>
             <small>
                 <a class="toggle-like-button" data-likes="${post.like.length}" href="/likes/toggle/?id=${post._id}&type=Post">
