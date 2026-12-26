@@ -1,23 +1,18 @@
-const nodeMailer = require('../config/nodemailer') ;
+const nodeMailer = require('../config/nodemailer');
 
-exports.newComment = (comment) => {
-
-    let htmlString = nodeMailer.renderTemplate({comment:comment} , '/comments/newComment.ejs') ;
+exports.newComment = (data) => {
+    const htmlString = nodeMailer.renderTemplate({ data: data }, '/comments/newComment.ejs');
 
     nodeMailer.transporter.sendMail({
-
-        from : 'ai.mint842@gmail.com' ,
-        to : comment.user.email ,
-        subject : 'New comment' ,
-        html : htmlString
-    },
-    (err,info) => {
-        if(err){
-            console.log('Error in sending mail' , err) ;
-            return ; 
+        from: 'ai.mint842@gmail.com',
+        to: data.to,
+        subject: 'New comment on your post',
+        html: htmlString
+    }, (err) => {
+        if (err) {
+            console.log('Error in sending mail', err);
+            return;
         }
-
-        console.log('Message Sent Successfully') ;
-        return ;
-    })
-}
+        console.log('Message Sent Successfully');
+    });
+};

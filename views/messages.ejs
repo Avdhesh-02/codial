@@ -1,0 +1,120 @@
+<link rel="stylesheet" href="/css/messages.css">
+
+<div class="dm-page <%= active ? 'has-active' : '' %>">
+
+    <!-- LEFT: all conversations -->
+    <aside class="dm-sidebar">
+
+        <div class="dm-sidebar-head">
+            <h2>Messages</h2>
+
+            <div class="dm-search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="dm-search" placeholder="Search people to message" autocomplete="off">
+                <div id="dm-search-results" class="dm-search-results" hidden></div>
+            </div>
+        </div>
+
+        <div class="dm-list" id="dm-list">
+
+            <% if (inbox.length === 0) { %>
+                <p class="dm-empty-list" id="dm-empty-list">
+                    No conversations yet. Search for someone above, or open a profile and press Message.
+                </p>
+            <% } %>
+
+            <% inbox.forEach(function(item){ %>
+                <a class="dm-item <%= (active && String(active._id) === String(item._id)) ? 'active' : '' %> <%= item.unread ? 'unread' : '' %>"
+                   href="/messages/<%= item._id %>"
+                   data-id="<%= item._id %>">
+
+                    <% if (item.partner.avatar) { %>
+                        <img class="dm-avatar" src="<%= item.partner.avatar %>" alt="">
+                    <% } else { %>
+                        <span class="dm-avatar dm-avatar-fallback"><%= (item.partner.name || '?').charAt(0).toUpperCase() %></span>
+                    <% } %>
+
+                    <div class="dm-item-text">
+                        <div class="dm-item-top">
+                            <strong class="dm-item-name"><%= item.partner.name %></strong>
+                            <small class="dm-item-time" data-time="<%= item.lastMessageAt.toISOString() %>"></small>
+                        </div>
+                        <div class="dm-item-bottom">
+                            <span class="dm-item-preview"><%= item.lastFromMe ? 'You: ' : '' %><%= item.lastMessage %></span>
+                            <span class="dm-unread"<% if (!item.unread) { %> hidden<% } %>><%= item.unread %></span>
+                        </div>
+                    </div>
+                </a>
+            <% }) %>
+
+        </div>
+    </aside>
+
+    <!-- RIGHT: open chat -->
+    <section class="dm-chat">
+
+        <% if (active) { %>
+
+            <div class="dm-chat-header">
+                <a href="/messages" class="dm-back" title="Back"><i class="fa-solid fa-arrow-left"></i></a>
+
+                <% if (active.partner.avatar) { %>
+                    <img class="dm-avatar" src="<%= active.partner.avatar %>" alt="">
+                <% } else { %>
+                    <span class="dm-avatar dm-avatar-fallback"><%= (active.partner.name || '?').charAt(0).toUpperCase() %></span>
+                <% } %>
+
+                <a class="dm-chat-name" href="/users/profile/<%= active.partner._id %>"><%= active.partner.name %></a>
+            </div>
+
+            <div class="dm-messages" id="dm-messages">
+                <% if (messages.length === 0) { %>
+                    <p class="dm-no-messages" id="dm-no-messages">Say hi to <%= active.partner.name %> 👋</p>
+                <% } %>
+
+                <% messages.forEach(function(m){ %>
+                    <% const mine = m.sender.toString() === user.id; %>
+                    <div class="dm-msg <%= mine ? 'mine' : 'theirs' %>" data-id="<%= m._id %>">
+                        <div class="dm-bubble-row">
+                            <% if (mine) { %>
+                                <button type="button" class="dm-delete" title="Delete message"><i class="fa-regular fa-trash-can"></i></button>
+                            <% } %>
+                            <div class="dm-bubble"><%= m.content %></div>
+                        </div>
+                        <small class="dm-msg-time" data-time="<%= m.createdAt.toISOString() %>"></small>
+                    </div>
+                <% }) %>
+            </div>
+
+            <div class="dm-typing" id="dm-typing" hidden>
+                <%= active.partner.name %> is typing
+                <span class="dm-dots"><i></i><i></i><i></i></span>
+            </div>
+
+            <form id="dm-form" class="dm-form" autocomplete="off">
+                <input type="text" id="dm-input" maxlength="2000" placeholder="Message..." required>
+                <button type="submit" title="Send"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+
+        <% } else { %>
+
+            <div class="dm-placeholder">
+                <i class="fa-regular fa-paper-plane"></i>
+                <h3>Your messages</h3>
+                <p>Pick a conversation from the left, or search for someone to start a new one.</p>
+            </div>
+
+        <% } %>
+
+    </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.js"></script>
+<script>
+    window.DM = {
+        meId : '<%= user.id %>',
+        activeId : '<%= active ? active._id : "" %>',
+        token : '<%= socketToken %>'
+    };
+</script>
+<script src="/js/messages.js"></script>

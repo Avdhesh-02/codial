@@ -1,15 +1,9 @@
 <div>
-    <p>
-        Hii <%= comment.user.name %>
-    </p>
-    <br>
-    <br>
-    <p>
-        Your comment <strong>"<%= comment.content %>"</strong> is published on codial !!
-    </p>
+    <p>Hi <%= data.authorName %>,</p>
 
-    <br>
-    <br>
+    <p><%= data.commenterName %> commented on your post:</p>
+
+    <p><strong>"<%= data.content %>"</strong></p>
 
     <p>Thanks!</p>
 </div>

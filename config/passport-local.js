@@ -39,13 +39,17 @@ passport.use(new LocalStrategy({
             }) ;
     }) ;
 
-    passport.checkAuthenticate = function(req, res, next){
-        if(req.isAuthenticated()){
-            return next() ;
+    passport.checkAuthenticate = function (req, res, next) {
+        if (req.isAuthenticated()) {
+            return next();
         }
 
-        return res.redirect('/users/sign-in') ;
-    }
+        if (req.xhr) {
+            return res.status(401).json({ message: 'Please sign in' });
+        }
+
+        return res.redirect('/users/sign-in');
+    };
 
     passport.setAuthenticatedUser = function(req, res,next){
 

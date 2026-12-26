@@ -7,11 +7,15 @@ module.exports.toggleLike = async function(req,res){
         let likeable ;
         let deleted = false ;
 
-        if(req.query.type == 'Post'){
-            likeable = await Post.findById(req.query.id).populate('like') ;
+        if (!['Post', 'Comment'].includes(req.query.type)){
+            return res.status(400).json({ message: 'Invalid type' });
         }
-        else{
-            likeable = await Comment.findById(req.query.id).populate('like') ;
+
+        const Model = req.query.type === 'Post' ? Post : Comment;
+        likeable = await Model.findById(req.query.id);
+
+        if (!likeable){
+            return res.status(404).json({ message: 'Item not found' });
         }
 
         let existingLike = await Like.findOne({

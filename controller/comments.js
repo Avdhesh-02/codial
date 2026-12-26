@@ -1,22 +1,21 @@
-const Post = require('../models/posts') ;
-const Comment = require('../models/comments') ;
-const Like = require('../models/likes') ;
-const commentMailer = require('../mailers/comments');
-const queue = require('../config/kue') ;
-const commentWorker = require('../workers/comment_email') ;
+const Post = require('../models/posts');
+const Comment = require('../models/comments');
+const Like = require('../models/likes');
+const queue = require('../config/kue');
+require('../workers/comment_email');
 
 module.exports.create = async function (req, res) {
     try {
         const post = await Post.findById(req.body.post);
-
         if (!post) {
+            if (req.xhr) return res.status(404).json({ message: 'Post not found' });
             req.flash('error', 'Post not found');
-            return res.redirect('back');
+            return res.redirect('/');
         }
 
         const comment = await Comment.create({
             content: req.body.content,
-            post: req.body.post,
+            post: post._id,
             user: req.user._id
         });
 
@@ -24,51 +23,66 @@ module.exports.create = async function (req, res) {
         await post.save();
 
         await comment.populate('user', 'name email');
-        
-        //commentMailer.newComment(comment);
-        let job = queue.create('emails', comment).save(function(err){
-            if(err){
-                console.log('error in saving comment' ,err) ;
-                return ;
-            }
-        });
+        await post.populate('user', 'name email');
+
+        if (post.user && post.user.id !== req.user.id) {
+            queue.create('emails', {
+                to: post.user.email,
+                authorName: post.user.name,
+                commenterName: comment.user.name,
+                content: comment.content
+            }).save(function (err) {
+                if (err) console.log('Error in queuing email', err);
+            });
+        }
+
+        if (req.xhr) {
+            return res.status(200).json({
+                data: {
+                    comment: {
+                        _id: comment._id,
+                        content: comment.content,
+                        user: { name: comment.user.name }
+                    }
+                },
+                message: 'Comment Created'
+            });
+        }
 
         req.flash('success', 'Comment posted Successfully');
         return res.redirect('/');
-
     } catch (err) {
         console.log(err);
+        if (req.xhr) return res.status(500).json({ message: 'Error in creating Comment' });
         req.flash('error', 'Error in creating Comment');
-        return res.redirect('back');
+        return res.redirect('/');
     }
 };
 
-module.exports.destroy = async function(req, res){
+module.exports.destroy = async function (req, res) {
+    try {
+        const comment = await Comment.findById(req.params.id);
 
-    try{
-        let comment = await Comment.findById(req.params.id) ;
-
-        if (!comment) {
-            req.flash('error', 'Comment not found') ;
-            return res.redirect('/');
-        }
-        if (comment.user.toString() !== req.user.id) {
-            req.flash('error', 'Invalid User') ;
+        if (!comment || comment.user.toString() !== req.user.id) {
+            if (req.xhr) return res.status(403).json({ message: 'Not allowed' });
+            req.flash('error', 'Not allowed');
             return res.redirect('/');
         }
 
-        let id = comment.post ;
-        await comment.deleteOne()
-        
-        let post =  await Post.findByIdAndUpdate(id, { $pull: { comment : req.params.id } });
-        await Like.deleteMany({likeable: comment._id, onModel: 'Comment'}) ;
+        await comment.deleteOne();
+        await Post.findByIdAndUpdate(comment.post, { $pull: { comment: comment._id } });
+        await Like.deleteMany({ likeable: comment._id, onModel: 'Comment' });
 
-        req.flash('success', 'Comment Deleted Successfully') ;
+        if (req.xhr) {
+            return res.status(200).json({ data: { comment_id: comment._id } });
+        }
+
+        req.flash('success', 'Comment Deleted Successfully');
         return res.redirect('/');
-    }
-
-    catch(err){
-        req.flash('error', 'Error in deleting Comment') ;
+    } catch (err) {
+        console.log(err);
+        if (req.xhr) return res.status(500).json({ message: 'Error in deleting Comment' });
+        req.flash('error', 'Error in deleting Comment');
         return res.redirect('/');
     }
 };

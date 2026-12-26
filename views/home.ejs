@@ -5,18 +5,6 @@
     <section id="feed-container">
         <h4>Posts</h4>
         <% if(locals.user){ %>
-            <!-- <form action="/posts/create" id="new-post-form" method="post">
-                <textarea name="content" rows="3" cols="30" placeholder="Type here..." required></textarea>
-                <button type="submit">Post</button>
-            </form> -->
-
-            <!-- <form action="/posts/create" method="POST" enctype="multipart/form-data">
-                <textarea name="content" placeholder="What's on your mind?"></textarea>
-                <input type="file" name="image" accept="image/*">
-                <button type="submit">Post</button>
-            </form> -->
-
-
             <form id="new-post-form" action="/posts/create" method="POST" enctype="multipart/form-data">
                 <textarea name="content" placeholder="What's on your mind?"></textarea>
                 <div id="image-preview-container">
@@ -73,6 +61,13 @@
 <script>
     $('.toggle-like-button').each(function(){
         new toggleLike(this) ;
+    });
+</script>
+
+<script src="/js/home_comments.js"></script>
+<script>
+    $('#post-list-container > ul > li').each(function () {
+        new PostComments(this.id.replace('post-', ''));
     });
 </script>
 

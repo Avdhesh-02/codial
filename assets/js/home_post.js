@@ -19,6 +19,7 @@
                 success : function(data){
                     let newpost = newpostDom(data.data.post);
                     $('#post-list-container>ul').prepend(newpost);
+                    new PostComments(data.data.post._id);
                     deletepost($('.delete-post-button', newpost));
                     new toggleLike($('.toggle-like-button', newpost));
 
@@ -76,7 +77,7 @@
 
 
             <div class="post-comments">
-                <form action="comments/create" method="post">
+                <form id="post-${post._id}-comments-form" action="/comments/create" method="post">
                     <input type="text" name="content" placeholder="Comment Here..." required>
                     <input type="hidden" name="post" value="${post._id}">
                     <button type="submit"> Add Comment </button>
@@ -84,7 +85,7 @@
             </div>
 
             <div class="post-comments-list">
-                <ul id="post-comment-${post._id}"> </ul>
+                <ul id="post-comments-${post._id}"></ul>
             </div>
         </li>`);
     }

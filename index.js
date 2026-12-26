@@ -25,6 +25,7 @@ const customMW = require('./config/middleware') ;
 
 const chatServer = require('http').Server(app) ;
 const chatSockets = require('./config/chat_socket').chatSocket(chatServer) ;
+app.set('io', chatSockets) ;
 chatServer.listen(8000) ;
 
 const mongostore = require('connect-mongo').default ;
@@ -64,6 +65,7 @@ app.use(flash()) ;
 app.use(customMW.setflash) ;
 
 app.use(passport.setAuthenticatedUser);
+app.use(customMW.setUnreadMessages);
 
 app.use('/',require('./routes')) ;
 
